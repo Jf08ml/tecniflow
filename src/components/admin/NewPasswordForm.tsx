@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { setNewPassword, type NewPasswordState } from "@/actions/auth";
-import { FormAlert, inputCls, primaryBtn } from "@/components/admin/AuthLayout";
+import { FormAlert, inputCls, primaryBtn } from "@/components/admin/auth-ui";
 
 export function NewPasswordForm() {
   const [state, action, pending] = useActionState<NewPasswordState, FormData>(setNewPassword, {});

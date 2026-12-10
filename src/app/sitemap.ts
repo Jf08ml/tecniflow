@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tecnologia/tienda",
     ...techCategories.map((c) => `/tecnologia/tienda?categoria=${c.slug}`),
     "/tecnologia/agendar",
+    "/tecnologia/seguimiento",
     "/moda",
     ...modaCategories.map((c) => `/moda/${c.slug}`),
   ];

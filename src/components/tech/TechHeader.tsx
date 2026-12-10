@@ -7,6 +7,7 @@ const links: NavLink[] = [
   { href: "/tecnologia#servicio", label: "Servicio técnico" },
   { href: "/tecnologia/tienda?categoria=accesorios", label: "Accesorios" },
   { href: "/tecnologia/tienda?categoria=repuestos", label: "Repuestos" },
+  { href: "/tecnologia/seguimiento", label: "Mi reparación" },
   { href: "/tecnologia#contacto", label: "Contacto" },
 ];
 

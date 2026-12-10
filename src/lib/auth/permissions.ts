@@ -34,7 +34,7 @@ export function storesFor(admin: Admin): Store[] {
 /** Primera página del panel a la que el usuario tiene acceso. */
 export function homePathFor(admin: Admin) {
   if (storesFor(admin).length > 0) return "/admin/inventario";
-  if (canManage(admin, "servicios")) return "/admin/servicios";
+  if (canManage(admin, "servicios")) return "/admin/ordenes";
   if (isSuperadmin(admin)) return "/admin/usuarios";
   return "/admin/sin-acceso";
 }

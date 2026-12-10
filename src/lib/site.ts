@@ -16,6 +16,8 @@ export const site = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
   /** Zona horaria del negocio (fechas del panel). */
   timeZone: "America/Bogota",
+  /** Indicativo que se agrega a los números de clientes escritos sin él (WhatsApp del panel). */
+  countryCode: "57",
   warrantyDays: "[X días]",
   exchangeDays: "[X días]",
   season: "[TEMPORADA]",
@@ -26,4 +28,11 @@ export function whatsappLink(message?: string) {
   const base = site.whatsapp ? `https://wa.me/${site.whatsapp}` : "#contacto";
   if (!site.whatsapp || !message) return base;
   return `${base}?text=${encodeURIComponent(message)}`;
+}
+
+/** Chat de WhatsApp con un cliente. Si escribió el número sin indicativo, se agrega el del país. */
+export function customerWhatsappLink(phone: string, message?: string) {
+  const digits = phone.replace(/\D/g, "");
+  const intl = phone.trim().startsWith("+") || digits.length > 10 ? digits : `${site.countryCode}${digits}`;
+  return `https://wa.me/${intl}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }

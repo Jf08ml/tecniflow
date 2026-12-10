@@ -11,7 +11,7 @@ export async function audit(
     summary: string;
     entity: string;
     entityId?: string;
-    action: "crear" | "editar" | "eliminar" | "stock" | "visibilidad" | "rol" | "areas" | "invitar";
+    action: "crear" | "editar" | "eliminar" | "stock" | "visibilidad" | "rol" | "areas" | "invitar" | "estado";
     before?: unknown;
     after?: unknown;
   },

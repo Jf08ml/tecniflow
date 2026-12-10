@@ -1,0 +1,1 @@
+ALTER TABLE "repair_orders" ALTER COLUMN "code" SET DEFAULT ('TF-' || regexp_replace('000' || nextval('repair_order_code_seq')::text, '^0*(\d{4,})$', '\1'));

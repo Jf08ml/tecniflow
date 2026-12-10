@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import { loginStep, requestPasswordReset, type ForgotState, type LoginState } from "@/actions/auth";
-import { FormAlert, inputCls, linkBtn, primaryBtn } from "@/components/admin/AuthLayout";
+import { FormAlert, inputCls, linkBtn, primaryBtn } from "@/components/admin/auth-ui";
 import { OtpInput } from "@/components/admin/OtpInput";
 
 const h1 = "font-display text-[28px] font-bold tracking-[-0.5px] sm:text-[30px]";

@@ -5,6 +5,7 @@ import { signOut } from "@/actions/auth";
 import { LogoMark, Wordmark } from "@/components/brand/Logo";
 import { AdminNav, type NavItem } from "@/components/admin/AdminNav";
 import { canManage, isSuperadmin, storesFor } from "@/lib/auth/permissions";
+import { countNewOrders } from "@/db/repair-queries";
 import { getAdmin } from "@/lib/auth/session";
 
 const shell = "flex shrink-0 flex-col gap-1.5 bg-[#040A1C] px-4 py-4 text-[#C4D3F0] lg:sticky lg:top-0 lg:h-svh lg:w-[240px] lg:py-5";
@@ -25,7 +26,16 @@ export async function AdminSidebar() {
 
   const items: NavItem[] = [];
   if (storesFor(admin).length) items.push({ href: "/admin/inventario", label: "Inventario", icon: "box" });
-  if (canManage(admin, "servicios")) items.push({ href: "/admin/servicios", label: "Servicios", icon: "wrench" });
+  if (canManage(admin, "servicios")) {
+    const fresh = await countNewOrders();
+    items.push({
+      href: "/admin/ordenes",
+      label: "Órdenes",
+      icon: "clipboard",
+      ...(fresh > 0 && { badge: String(fresh), badgeLabel: `${fresh} ${fresh === 1 ? "nueva" : "nuevas"}` }),
+    });
+    items.push({ href: "/admin/servicios", label: "Servicios", icon: "wrench" });
+  }
   if (isSuperadmin(admin)) items.push({ href: "/admin/usuarios", label: "Usuarios y roles", icon: "users", badge: "SUPER" });
 
   return (

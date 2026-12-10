@@ -2,12 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Package, Users, Wrench } from "lucide-react";
+import { ClipboardList, Package, Users, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type NavItem = { href: string; label: string; icon: "box" | "wrench" | "users"; badge?: string };
+export type NavItem = {
+  href: string;
+  label: string;
+  icon: "box" | "wrench" | "users" | "clipboard";
+  badge?: string;
+  /** Texto para lectores de pantalla cuando el badge es solo un número. */
+  badgeLabel?: string;
+};
 
-const icons = { box: Package, wrench: Wrench, users: Users };
+const icons = { box: Package, wrench: Wrench, users: Users, clipboard: ClipboardList };
 
 export function AdminNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
@@ -28,7 +35,12 @@ export function AdminNav({ items }: { items: NavItem[] }) {
           >
             <Icon aria-hidden="true" className="size-5" />
             {item.label}
-            {item.badge && <span className="ml-auto pl-2 font-mono text-[10px] text-[#35E0FF]">{item.badge}</span>}
+            {item.badge && (
+              <span className="ml-auto pl-2 font-mono text-[10px] text-[#35E0FF]">
+                <span aria-hidden={item.badgeLabel ? true : undefined}>{item.badge}</span>
+                {item.badgeLabel && <span className="sr-only">{item.badgeLabel}</span>}
+              </span>
+            )}
           </Link>
         );
       })}

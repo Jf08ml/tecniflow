@@ -70,12 +70,18 @@ src/
 scripts/                      # seed y creación del primer Superadmin
 ```
 
+## Reparaciones (Fase 3)
+
+- `/tecnologia/agendar` guarda la solicitud en `repair_orders`, con su primer evento en `order_events`, y le muestra al cliente su código (`TF-0001`…).
+- `/tecnologia/seguimiento` y `/tecnologia/seguimiento/[codigo]`: el cliente ve el estado y el historial. Los códigos son consecutivos, así que esa página no muestra nombre, teléfono ni la falla, y no se indexa.
+- `/admin/ordenes` (área *Servicios*): lista por estado, avance con un clic, WhatsApp del cliente, notas internas e historial. Cada cambio queda en `order_events` y en `audit_log`.
+
 Cambiar el esquema: edita `src/db/schema.ts`, corre `npm run db:generate` y luego `npm run db:migrate`.
 
 ## Pendiente
 
 - **Datos del negocio** en `src/lib/site.ts` (ciudad, dirección, horario, teléfono, días de garantía y cambios). Mientras estén entre corchetes no se publican en el JSON-LD.
 - **Logo** en SVG/PNG transparente, favicon e imagen Open Graph.
-- **Fase 3**: el formulario de reparación crea órdenes, el tablero de órdenes del admin y `/seguimiento/[codigo]`. Las tablas `repair_orders` y `order_events` ya existen.
+- **Avisos de órdenes nuevas**: hoy el equipo las ve en *Órdenes* (con contador en el menú); falta avisar por correo o WhatsApp al llegar una.
 - **Fase 4**: detalle de producto, carrito y checkout.
 - *Importar CSV* del diseño de Inventario: no incluido todavía.

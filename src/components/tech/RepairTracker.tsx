@@ -2,7 +2,10 @@ import { cn } from "@/lib/utils";
 
 export const repairSteps = ["Recibido", "Diagnóstico", "Reparación", "Listo"] as const;
 
-/** Tarjeta "Tu equipo #TF-0000" con 4 pasos. `current` es el índice del paso en curso. */
+/**
+ * Tarjeta "Tu equipo #TF-0000" con 4 pasos. `current` es el índice del paso en
+ * curso (0 a 3); 4 = entregado, todos los pasos hechos.
+ */
 export function RepairTracker({
   code = "TF-0000",
   current = 2,
@@ -12,7 +15,12 @@ export function RepairTracker({
   current?: number;
   className?: string;
 }) {
-  const status = current >= repairSteps.length - 1 ? "Listo para recoger" : `En ${repairSteps[current].toLowerCase()}`;
+  const status =
+    current >= repairSteps.length
+      ? "Entregado"
+      : current === repairSteps.length - 1
+        ? "Listo para recoger"
+        : `En ${repairSteps[current].toLowerCase()}`;
   return (
     <div
       className={cn(

@@ -1,8 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, MessageCircle } from "lucide-react";
 import { requestRepair, type RepairFormState } from "@/actions/repairs";
+import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const field =
@@ -33,12 +35,36 @@ export function RepairForm({ className }: { className?: string }) {
           Recibimos tu solicitud. Te escribimos por WhatsApp con un diagnóstico inicial y el horario para recibir tu
           equipo.
         </p>
+        {state.code && (
+          <>
+            <div className="flex flex-col gap-1 rounded-2xl border border-[rgba(53,224,255,0.35)] bg-tint px-5 py-4">
+              <span className="text-[13px] text-muted-foreground">Tu código de seguimiento</span>
+              <span className="font-mono text-2xl font-semibold tracking-[1px] text-accent">{state.code}</span>
+            </div>
+            <p className="text-sm text-muted-foreground">Guárdalo: con él puedes ver en qué va tu reparación.</p>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href={`/tecnologia/seguimiento/${state.code}`}
+                className="flex h-12 items-center rounded-[14px] bg-primary px-5 font-semibold text-primary-foreground"
+              >
+                Ver el estado
+              </Link>
+              <a
+                href={whatsappLink(`Hola, acabo de solicitar una reparación. Mi código es ${state.code}`)}
+                className="flex h-12 items-center gap-2 rounded-[14px] border border-[rgba(53,224,255,0.35)] px-5 font-semibold text-foreground"
+              >
+                <MessageCircle aria-hidden="true" className="size-5 text-accent" />
+                Enviar por WhatsApp
+              </a>
+            </div>
+          </>
+        )}
       </div>
     );
   }
 
   const errors = state.status === "error" ? state.fieldErrors : {};
-  const values = state.status === "error" ? state.values : {};
+  const values = state.status === "error" || state.status === "failed" ? state.values : {};
 
   return (
     <form
@@ -46,6 +72,13 @@ export function RepairForm({ className }: { className?: string }) {
       noValidate
       className={cn("flex flex-col gap-[18px] rounded-[26px] border border-[rgba(120,170,255,0.16)] bg-card p-6 sm:p-8", className)}
     >
+      {/* Campo trampa para bots: oculto para personas y lectores de pantalla. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>
+          No llenar
+          <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4">
         <label className={labelCls}>
           Nombre
@@ -105,6 +138,11 @@ export function RepairForm({ className }: { className?: string }) {
         />
         <FieldError id="err-issue" message={errors.issue} />
       </label>
+      {state.status === "failed" && (
+        <p role="alert" className="text-sm text-[#FFB4A8]">
+          {state.message}
+        </p>
+      )}
       <button
         type="submit"
         disabled={pending}

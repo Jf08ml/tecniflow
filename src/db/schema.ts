@@ -139,7 +139,8 @@ export const repairOrders = table(
     code: text("code")
       .notNull()
       .unique()
-      .default(sql`('TF-' || lpad(nextval('repair_order_code_seq')::text, 4, '0'))`),
+      // Al menos 4 dígitos sin recortar los números largos (lpad los recorta: 10000 → "1000").
+      .default(sql`('TF-' || regexp_replace('000' || nextval('repair_order_code_seq')::text, '^0*(\\d{4,})$', '\\1'))`),
     serviceId: uuid("service_id").references(() => services.id, { onDelete: "set null" }),
     deviceType: text("device_type").notNull(),
     issue: text("issue").notNull(),
@@ -230,7 +231,14 @@ export const productImagesRelations = relations(productImages, ({ one }) => ({
   product: one(products, { fields: [productImages.productId], references: [products.id] }),
 }));
 
-export const profilesRelations = relations(profiles, ({ many }) => ({ scopes: many(userScopes) }));
+export const repairOrdersRelations = relations(repairOrders, ({ many }) => ({ events: many(orderEvents) }));
+
+export const orderEventsRelations = relations(orderEvents, ({ one }) => ({
+  order: one(repairOrders, { fields: [orderEvents.orderId], references: [repairOrders.id] }),
+  by: one(profiles, { fields: [orderEvents.byUserId], references: [profiles.id] }),
+}));
+
+export const profilesRelations =relations(profiles, ({ many }) => ({ scopes: many(userScopes) }));
 
 export const userScopesRelations = relations(userScopes, ({ one }) => ({
   profile: one(profiles, { fields: [userScopes.userId], references: [profiles.id] }),
@@ -243,3 +251,4 @@ export const auditLogRelations = relations(auditLog, ({ one }) => ({
 export type Store = (typeof store.enumValues)[number];
 export type Role = (typeof role.enumValues)[number];
 export type Area = (typeof area.enumValues)[number];
+export type OrderStatus = (typeof orderStatus.enumValues)[number];
