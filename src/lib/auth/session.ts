@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { io } from "next/cache";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import type { Area } from "@/db/schema";
@@ -15,6 +16,10 @@ import { SECOND_FACTOR_COOKIE, verify, type SecondFactor } from "./signed-cookie
  * navegador, y un perfil en la tabla profiles.
  */
 export const getAdmin = cache(async (): Promise<Admin | null> => {
+  // Supabase y la cookie firmada comparan vencimientos con Date.now(): eso debe
+  // correr en cada petición, no en el prerender (con Partial Prefetching las
+  // cookies sí están disponibles al prerenderizar, así que no basta con leerlas).
+  await io();
   const supabase = await createClient();
   const {
     data: { user },

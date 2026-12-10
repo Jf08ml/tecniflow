@@ -1,11 +1,21 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
+import { PageSkeleton } from "@/components/admin/ui";
 import { TeamBoard } from "@/components/admin/users/TeamBoard";
 import { getAuditLog, getTeam } from "@/db/admin-queries";
 import { requireSuperadminPage } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Usuarios y roles" };
 
-export default async function UsersPage() {
+export default function UsersPage() {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <Users />
+    </Suspense>
+  );
+}
+
+async function Users() {
   const me = await requireSuperadminPage();
   const [team, log] = await Promise.all([getTeam(), getAuditLog(30)]);
   return (

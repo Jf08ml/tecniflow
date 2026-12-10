@@ -43,6 +43,22 @@ export const field = {
   checkbox: "size-5 accent-[#1E6BFF]",
 };
 
+/**
+ * Esqueleto de carga de una página del panel. Cada página envuelve en
+ * <Suspense fallback={<PageSkeleton />}> la parte que lee sesión y datos: Next
+ * exige el límite dentro de la página para que las navegaciones sean
+ * instantáneas, también las que solo cambian ?parámetros.
+ */
+export function PageSkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Cargando" className="flex animate-pulse flex-col gap-5">
+      <div className="h-9 w-56 rounded-lg bg-[#DCE4F0]" />
+      <div className="h-5 w-96 max-w-full rounded bg-[#E3E9F3]" />
+      <div className="h-64 rounded-[20px] bg-white" />
+    </div>
+  );
+}
+
 export function Card({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("rounded-[20px] border border-border bg-white", className)} {...props} />;
 }

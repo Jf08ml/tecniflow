@@ -23,7 +23,11 @@ En el panel de tu proyecto:
 2. **Authentication → URL Configuration**:
    - *Site URL*: la URL del sitio (`http://localhost:3000` en desarrollo).
    - *Redirect URLs*: agrega `http://localhost:3000/**` y la URL de producción con `/**`.
-3. **Authentication → Emails → Templates** (puedes traducir el texto; lo importante son las variables):
+3. **Authentication → Emails → SMTP Settings**: configura un SMTP propio **antes** de las plantillas. Supabase no deja editarlas sin él, y las plantillas por defecto no traen el código de 6 dígitos ni los enlaces que usa el panel. Estos correos solo les llegan al equipo (código de acceso, invitación, recuperación), así que alcanza con un plan gratuito:
+   - **Gmail** (sin dominio propio): host `smtp.gmail.com`, puerto `465`, usuario = tu Gmail, contraseña = una *contraseña de aplicación* (requiere verificación en dos pasos). Remitente: el mismo Gmail.
+   - **Brevo** (300 correos/día gratis): host `smtp-relay.brevo.com`, puerto `587`, usuario y clave SMTP de *Brevo → SMTP & API*. Remitente: un correo verificado en Brevo.
+   - Con dominio propio: Resend, Amazon SES u otro.
+4. **Authentication → Emails → Templates** (puedes traducir el texto; lo importante son las variables):
    - **Magic Link** (es el correo del código de 6 dígitos):
      ```html
      <h2>Tu código para entrar a TecniFlow Admin</h2>
@@ -40,7 +44,6 @@ En el panel de tu proyecto:
      <h2>Recupera tu acceso a TecniFlow</h2>
      <p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/admin/nueva-clave">Crear una contraseña nueva</a></p>
      ```
-4. **Correo en producción**: el servidor de correo incluido en Supabase envía pocos correos por hora y solo sirve para pruebas. Antes de lanzar, configura un SMTP propio en *Authentication → Emails → SMTP Settings* (Resend, Brevo, Amazon SES…).
 5. En **Authentication → Emails**, revisa que la longitud del código (OTP) sea 6.
 
 ## Cómo funciona el acceso al panel

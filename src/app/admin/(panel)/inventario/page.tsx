@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { InventoryBoard } from "@/components/admin/inventory/InventoryBoard";
+import { PageSkeleton } from "@/components/admin/ui";
 import { getCategories, getInventory } from "@/db/admin-queries";
 import type { Store } from "@/db/schema";
 import { storeLabels, storesFor } from "@/lib/auth/permissions";
@@ -8,7 +10,15 @@ import { requireAdminPage } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Inventario" };
 
-export default async function InventoryPage({ searchParams }: PageProps<"/admin/inventario">) {
+export default function InventoryPage({ searchParams }: PageProps<"/admin/inventario">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <Inventory searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function Inventory({ searchParams }: Pick<PageProps<"/admin/inventario">, "searchParams">) {
   const admin = await requireAdminPage();
   const stores = storesFor(admin);
   if (stores.length === 0) redirect("/admin");
