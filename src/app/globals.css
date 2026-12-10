@@ -1,26 +1,279 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * TecniFlow — tokens de diseño.
+ * Cada mundo pone data-theme="tech" | "moda" | "admin" en su contenedor raíz.
+ * Los componentes usan siempre variables (bg-background, text-muted-foreground…),
+ * nunca colores sueltos, para que shadcn/ui tome los colores de cada mundo.
+ */
 
 @theme inline {
+  --font-display: var(--font-sora);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-sora);
+  --font-mono: var(--font-jetbrains);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-section: var(--section);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-soft: var(--soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: #d33a2c;
+  --color-sky: var(--sky);
+  --color-link: var(--link);
+  --color-tint: var(--tint);
+  --color-track: var(--track);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Valores por defecto (la entrada usa el fondo oscuro) */
+:root {
+  --background: #040a1c;
+  --foreground: #eaf2ff;
+  --section: #071029;
+  --card: #0a1430;
+  --muted: #0a1430;
+  --muted-foreground: #a9bce0;
+  --soft: #c4d3f0;
+  --border: rgba(120, 170, 255, 0.14);
+  --input: rgba(120, 170, 255, 0.22);
+  --ring: #35e0ff;
+  --primary: #1e6bff;
+  --primary-foreground: #ffffff;
+  --accent: #35e0ff;
+  --sky: #1e9bff;
+  --link: #5cc8ff;
+  --tint: #0f1d42;
+  --track: #1b2a55;
+  --ok: #0b4fb3;
+  --ok-bg: #e3f0ff;
+  --warn: #8a4a0b;
+  --warn-bg: #ffe9d2;
+  --radius: 14px;
+}
+
+/* Tecnología — oscuro */
+[data-theme="tech"] {
+  --background: #040a1c;
+  --section: #071029;
+  --card: #0a1430;
+  --muted: #0a1430;
+  --foreground: #eaf2ff;
+  --muted-foreground: #a9bce0;
+  --soft: #c4d3f0;
+  --border: rgba(120, 170, 255, 0.14);
+  --input: rgba(120, 170, 255, 0.22);
+  --ring: #35e0ff;
+  --primary: #1e6bff;
+  --primary-foreground: #ffffff;
+  --sky: #1e9bff;
+  --accent: #35e0ff;
+  --link: #5cc8ff;
+  --tint: #0f1d42;
+  --track: #1b2a55;
+  --radius: 14px;
+  color-scheme: dark;
+}
+
+/* Ropa y Moda — claro */
+[data-theme="moda"] {
+  --background: #f4f7fb;
+  --section: #ffffff;
+  --card: #ffffff;
+  --muted: #eef3f9;
+  --foreground: #0a1f5c;
+  --muted-foreground: #4a5c82;
+  --soft: #3a4d75;
+  --border: #e1e8f2;
+  --input: #d5dfec;
+  --ring: #0b5fd6;
+  --primary: #0a1f5c;
+  --primary-foreground: #ffffff;
+  --sky: #1e9bff;
+  --accent: #0b5fd6;
+  --link: #0b5fd6;
+  --tint: #ddeeff;
+  --track: #dce6f3;
+  --radius: 999px;
+  color-scheme: light;
+}
+
+/* Panel admin */
+[data-theme="admin"] {
+  --background: #eef2f8;
+  --section: #ffffff;
+  --card: #ffffff;
+  --muted: #eef2f8;
+  --foreground: #0a1f5c;
+  --muted-foreground: #4a5c82;
+  --soft: #3a4d75;
+  --border: #dce4f0;
+  --input: #c9d6e8;
+  --ring: #1e6bff;
+  --primary: #1e6bff;
+  --primary-foreground: #ffffff;
+  --sky: #1e9bff;
+  --accent: #0b5fd6;
+  --link: #0b5fd6;
+  --tint: #e3f0ff;
+  --track: #dce4f0;
+  --radius: 12px;
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Fondo del body (rebote del scroll) según el mundo de la página */
+body:has(> [data-theme="moda"]) {
+  background: #f4f7fb;
+}
+
+/* Patrones de fondo del mundo tecnología */
+@utility bg-dots {
+  background-image: radial-gradient(rgba(120, 170, 255, 0.14) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+/* Marcador de foto pendiente (rayas diagonales) */
+@utility photo-slot {
+  background: repeating-linear-gradient(135deg, var(--slot-a) 0 14px, var(--slot-b) 14px 28px);
+}
+[data-theme="tech"] {
+  --slot-a: #0f1d42;
+  --slot-b: #0c1838;
+}
+[data-theme="moda"] {
+  --slot-a: #e3ebf6;
+  --slot-b: #edf2f9;
+}
+
+/* Entrada en diagonal: CSS puro con clip-path y :has() */
+.split .half {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.split .moda {
+  clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%);
+}
+.split .tech {
+  clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);
+}
+.split:has(.moda:hover) .moda,
+.split:has(.moda:focus-visible) .moda {
+  clip-path: polygon(0 0, 64% 0, 48% 100%, 0 100%);
+}
+.split:has(.moda:hover) .tech,
+.split:has(.moda:focus-visible) .tech {
+  clip-path: polygon(64% 0, 100% 0, 100% 100%, 48% 100%);
+}
+.split:has(.tech:hover) .moda,
+.split:has(.tech:focus-visible) .moda {
+  clip-path: polygon(0 0, 52% 0, 36% 100%, 0 100%);
+}
+.split:has(.tech:hover) .tech,
+.split:has(.tech:focus-visible) .tech {
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 36% 100%);
+}
+.split .go {
+  transition: transform 0.4s ease;
+}
+.split .half:hover .go {
+  transform: translateX(6px);
+}
+.split .moda-copy {
+  left: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 34%;
+}
+.split .tech-copy {
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 34%;
+  text-align: right;
+  align-items: flex-end;
+}
+@media (max-width: 760px) {
+  .split .moda,
+  .split:has(.moda:hover) .moda,
+  .split:has(.tech:hover) .moda,
+  .split:has(.moda:focus-visible) .moda,
+  .split:has(.tech:focus-visible) .moda {
+    clip-path: polygon(0 0, 100% 0, 100% 44%, 0 56%);
+  }
+  .split .tech,
+  .split:has(.moda:hover) .tech,
+  .split:has(.tech:hover) .tech,
+  .split:has(.moda:focus-visible) .tech,
+  .split:has(.tech:focus-visible) .tech {
+    clip-path: polygon(0 56%, 100% 44%, 100% 100%, 0 100%);
+  }
+  .split .moda-copy {
+    top: 12%;
+    transform: none;
+    max-width: 88%;
+  }
+  .split .tech-copy {
+    top: auto;
+    bottom: 8%;
+    transform: none;
+    max-width: 88%;
+  }
+  .split .desktop-only {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .split .half,
+  .split .go {
+    transition: none;
+  }
 }

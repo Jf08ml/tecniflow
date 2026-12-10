@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { InventoryBoard } from "@/components/admin/inventory/InventoryBoard";
+import { getCategories, getInventory } from "@/db/admin-queries";
+import type { Store } from "@/db/schema";
+import { storeLabels, storesFor } from "@/lib/auth/permissions";
+import { requireAdminPage } from "@/lib/auth/session";
+
+export const metadata: Metadata = { title: "Inventario" };
+
+export default async function InventoryPage({ searchParams }: PageProps<"/admin/inventario">) {
+  const admin = await requireAdminPage();
+  const stores = storesFor(admin);
+  if (stores.length === 0) redirect("/admin");
+
+  const requested = (await searchParams).tienda;
+  const active: Store = stores.includes(requested as Store) ? (requested as Store) : stores[0];
+
+  // Solo se consultan las tiendas que la persona puede administrar.
+  const [products, categories] = await Promise.all([getInventory(stores), getCategories([active])]);
+
+  return (
+    <InventoryBoard
+      key={active}
+      store={active}
+      stores={stores.map((s) => ({ store: s, label: storeLabels[s], count: products.filter((p) => p.store === s).length }))}
+      products={products.filter((p) => p.store === active)}
+      categories={categories}
+    />
+  );
+}
