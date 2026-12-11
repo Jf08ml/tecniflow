@@ -1,8 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { db, schema } from "@/db";
+import { notifyNewRepairOrder } from "@/lib/notify";
 import { deviceTypes, normalizeOrderCode } from "@/lib/repairs";
 
 export type TrackFormState = { error?: string; value?: string };
@@ -62,6 +64,8 @@ export async function requestRepair(_prev: RepairFormState, formData: FormData):
       await tx.insert(schema.orderEvents).values({ orderId: order.id, toStatus: "recibido" });
       return order.code;
     });
+    // El aviso al equipo sale después de responderle al cliente.
+    after(() => notifyNewRepairOrder({ code, name, phone, deviceType, issue }));
     return { status: "ok", name, code };
   } catch (error) {
     console.error("[repairs] no se pudo guardar la solicitud", error);
