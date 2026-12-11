@@ -29,6 +29,13 @@
       "when": 1797002294636,
       "tag": "0003_ajustes_tienda",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797003597616,
+      "tag": "0004_pedidos",
+      "breakpoints": true
     }
   ]
 }

@@ -213,6 +213,63 @@ export const subscribers = table("subscribers", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/* ───────────── Pedidos de la tienda (carrito) ───────────── */
+
+export const saleOrderCodeSeq = pgSequence("sale_order_code_seq", { startWith: 1 });
+
+export const saleStatus = pgEnum("sale_status", ["nuevo", "confirmado", "despachado", "entregado", "cancelado"]);
+export const delivery = pgEnum("delivery", ["recoger", "domicilio", "nacional"]);
+
+/**
+ * El pago se acuerda por WhatsApp. El stock se descuenta al pasar a
+ * "confirmado" (stockApplied) y se devuelve si luego se cancela.
+ */
+export const saleOrders = table(
+  "sale_orders",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    code: text("code")
+      .notNull()
+      .unique()
+      .default(sql`('PD-' || regexp_replace('000' || nextval('sale_order_code_seq')::text, '^0*(\\d{4,})$', '\\1'))`),
+    status: saleStatus("status").notNull().default("nuevo"),
+    customerName: text("customer_name").notNull(),
+    customerPhone: text("customer_phone").notNull(),
+    delivery: delivery("delivery").notNull(),
+    /** Dirección (domicilio o envío nacional). */
+    address: text("address"),
+    /** Ciudad y departamento (envío nacional). */
+    city: text("city"),
+    notes: text("notes"),
+    /** Suma de los productos al hacer el pedido, en pesos. */
+    subtotal: integer("subtotal").notNull(),
+    /** Valor del envío que acuerda el negocio. null = por confirmar. */
+    shippingCost: integer("shipping_cost"),
+    stockApplied: boolean("stock_applied").notNull().default(false),
+    ...timestamps,
+  },
+  (t) => [index("sale_orders_status_idx").on(t.status), index("sale_orders_created_idx").on(t.createdAt)],
+);
+
+/** Copia de nombre, opción y precio al momento del pedido: no cambia si luego se edita el producto. */
+export const saleOrderItems = table(
+  "sale_order_items",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    orderId: uuid("order_id")
+      .notNull()
+      .references(() => saleOrders.id, { onDelete: "cascade" }),
+    variantId: uuid("variant_id").references(() => variants.id, { onDelete: "set null" }),
+    store: store("store").notNull(),
+    productName: text("product_name").notNull(),
+    variantLabel: text("variant_label").notNull().default(""),
+    sku: text("sku").notNull(),
+    unitPrice: integer("unit_price").notNull(),
+    qty: integer("qty").notNull(),
+  },
+  (t) => [index("sale_order_items_order_idx").on(t.orderId)],
+);
+
 /* ───────────── Ajustes de la tienda ───────────── */
 
 /** Una sola fila (id "main") con los textos de la web que se editan desde el panel. */
@@ -266,3 +323,12 @@ export type Store = (typeof store.enumValues)[number];
 export type Role = (typeof role.enumValues)[number];
 export type Area = (typeof area.enumValues)[number];
 export type OrderStatus = (typeof orderStatus.enumValues)[number];
+export type SaleStatus = (typeof saleStatus.enumValues)[number];
+export type Delivery = (typeof delivery.enumValues)[number];
+
+export const saleOrdersRelations = relations(saleOrders, ({ many }) => ({ items: many(saleOrderItems) }));
+
+export const saleOrderItemsRelations = relations(saleOrderItems, ({ one }) => ({
+  order: one(saleOrders, { fields: [saleOrderItems.orderId], references: [saleOrders.id] }),
+  variant: one(variants, { fields: [saleOrderItems.variantId], references: [variants.id] }),
+}));

@@ -47,6 +47,11 @@ export function formatPrice(price: number | null) {
   return new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(price);
 }
 
+/** Ruta de la ficha de un producto según su tienda. */
+export function productHref(store: "tech" | "moda", slug: string) {
+  return store === "tech" ? `/tecnologia/tienda/${slug}` : `/moda/producto/${slug}`;
+}
+
 export function isModaCategory(value: string): value is ModaCategory {
   return modaCategories.some((c) => c.slug === value);
 }

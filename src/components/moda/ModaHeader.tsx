@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Heart, Search, ShoppingBag } from "lucide-react";
+import { Heart, Search } from "lucide-react";
 import { Logo, Wordmark } from "@/components/brand/Logo";
+import { CartButton } from "@/components/shop/CartSheet";
 import { SocialLinks } from "@/components/site/SocialLinks";
 import { Year } from "@/components/site/Year";
 import { MobileMenu, type NavLink } from "@/components/site/MobileMenu";
@@ -38,20 +39,14 @@ export function ModaHeader() {
             </Link>
           </div>
           <div className="flex gap-2">
-            {/* Búsqueda, favoritos y bolsa se conectan en fases posteriores. */}
+            {/* Búsqueda y favoritos se conectan en fases posteriores. */}
             <button type="button" aria-label="Buscar" className={`${iconBtn} hidden sm:grid`}>
               <Search aria-hidden="true" className="size-5" />
             </button>
             <button type="button" aria-label="Favoritos" className={`${iconBtn} hidden sm:grid`}>
               <Heart aria-hidden="true" className="size-5" />
             </button>
-            <button
-              type="button"
-              aria-label="Bolsa de compras"
-              className="grid size-11 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground"
-            >
-              <ShoppingBag aria-hidden="true" className="size-5" />
-            </button>
+            <CartButton theme="moda" className="rounded-full bg-primary text-primary-foreground" />
             <MobileMenu
               theme="moda"
               links={links}

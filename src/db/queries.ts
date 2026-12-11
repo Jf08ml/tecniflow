@@ -80,3 +80,79 @@ export async function getServices(): Promise<Service[]> {
     estimatedDays: s.estimatedDays,
   }));
 }
+
+export type ProductVariant = {
+  id: string;
+  label: string;
+  size: string | null;
+  color: string | null;
+  price: number | null;
+  stock: number;
+  lowStock: boolean;
+};
+
+export type ProductDetail = {
+  slug: string;
+  store: Store;
+  name: string;
+  description: string;
+  meta: string;
+  tag: string | null;
+  category: { slug: string; name: string };
+  images: { url: string; alt: string }[];
+  variants: ProductVariant[];
+  seoTitle: string | null;
+  seoDescription: string | null;
+};
+
+/** Ficha de un producto visible de la tienda indicada; null si no existe o está oculto. */
+export async function getProduct(store: Store, slug: string): Promise<ProductDetail | null> {
+  "use cache";
+  cacheTag(TAGS.products);
+  cacheLife("days");
+
+  const p = await db.query.products.findFirst({
+    where: and(eq(schema.products.slug, slug), eq(schema.products.store, store), eq(schema.products.visible, true)),
+    with: {
+      category: { columns: { slug: true, name: true } },
+      variants: { orderBy: [asc(schema.variants.sortOrder), asc(schema.variants.label)] },
+      images: { columns: { url: true, alt: true }, orderBy: [asc(schema.productImages.sortOrder)] },
+    },
+  });
+  if (!p) return null;
+
+  return {
+    slug: p.slug,
+    store: p.store,
+    name: p.name,
+    description: p.description,
+    meta: p.meta,
+    tag: p.tag,
+    category: p.category,
+    images: p.images.map((i) => ({ url: i.url, alt: i.alt || p.name })),
+    variants: p.variants.map((v) => ({
+      id: v.id,
+      label: v.label,
+      size: v.size,
+      color: v.color,
+      price: v.price ?? p.basePrice,
+      stock: v.stock,
+      lowStock: v.stock > 0 && v.stock <= v.lowStockThreshold,
+    })),
+    seoTitle: p.seoTitle,
+    seoDescription: p.seoDescription,
+  };
+}
+
+/** Slugs de los productos visibles, para prerenderizar sus fichas. */
+export async function getProductSlugs(store: Store): Promise<string[]> {
+  "use cache";
+  cacheTag(TAGS.products);
+  cacheLife("days");
+
+  const rows = await db
+    .select({ slug: schema.products.slug })
+    .from(schema.products)
+    .where(and(eq(schema.products.store, store), eq(schema.products.visible, true)));
+  return rows.map((r) => r.slug);
+}

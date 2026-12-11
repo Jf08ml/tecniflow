@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { CartButton } from "@/components/shop/CartSheet";
 import { MobileMenu, type NavLink } from "@/components/site/MobileMenu";
 
 const links: NavLink[] = [
@@ -30,14 +30,7 @@ export function TechHeader() {
           </Link>
         </div>
         <div className="flex items-center gap-2.5">
-          {/* El carrito llega en la Fase 4 (venta en línea). */}
-          <button
-            type="button"
-            aria-label="Carrito"
-            className="grid size-11 cursor-pointer place-items-center rounded-xl border border-[rgba(120,170,255,0.2)] bg-card text-soft"
-          >
-            <ShoppingBag aria-hidden="true" className="size-5" />
-          </button>
+          <CartButton theme="tech" className="rounded-xl border border-[rgba(120,170,255,0.2)] bg-card text-soft" />
           <Link
             href="/tecnologia/agendar"
             className="hidden h-11 items-center rounded-xl bg-primary px-[18px] text-[15px] font-semibold text-primary-foreground sm:flex"
