@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
 import { RepairForm } from "@/components/tech/RepairForm";
 import { ProcessSteps } from "@/components/tech/ServiceCard";
-import { site, whatsappLink } from "@/lib/site";
+import { phoneHref, site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Agenda tu reparación",
@@ -30,9 +30,11 @@ export default function AgendarPage() {
             Escribir por WhatsApp
           </a>
           <address className="flex flex-col gap-3.5 pt-2 text-[15px] text-soft not-italic">
-            <span>{site.address}</span>
+            <span>{site.address}, {site.city}</span>
             <span>{site.hours}</span>
-            <span>{site.phone}</span>
+            <a href={phoneHref} className="self-start hover:text-foreground">
+              {site.phone}
+            </a>
           </address>
         </div>
         <RepairForm className="min-w-0 flex-[1_1_440px]" />

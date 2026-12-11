@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Heart, Search, ShoppingBag } from "lucide-react";
 import { Logo, Wordmark } from "@/components/brand/Logo";
+import { SocialLinks } from "@/components/site/SocialLinks";
 import { Year } from "@/components/site/Year";
 import { MobileMenu, type NavLink } from "@/components/site/MobileMenu";
 import { modaCategories } from "@/data/catalog";
@@ -18,7 +19,7 @@ export function ModaHeader() {
   return (
     <>
       <div className="bg-[#0A1F5C] px-4 py-2.5 text-center text-[13px] text-[#E3EEFF]">
-        Envíos a {site.city} · Cambios hasta {site.exchangeDays} después de tu compra
+        Envíos a {site.city} y alrededores
       </div>
       <header className="border-b border-border bg-white">
         <nav
@@ -77,6 +78,7 @@ export function ModaFooter() {
           <Link href="/moda#lookbook" className="text-muted-foreground hover:text-foreground">Lookbook</Link>
           <Link href="/tecnologia" className="text-muted-foreground hover:text-foreground">Servicio técnico</Link>
         </nav>
+        <SocialLinks className="text-muted-foreground" />
         <span className="text-muted-foreground">© <Year /> TecniFlow</span>
       </div>
     </footer>

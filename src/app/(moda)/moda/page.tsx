@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Ruler, RefreshCw, Truck } from "lucide-react";
+import { ArrowRight, Ruler, Truck } from "lucide-react";
 import { CatalogFilter } from "@/components/moda/CatalogFilter";
 import { NewsletterForm } from "@/components/moda/NewsletterForm";
 import { ItemListJsonLd } from "@/components/seo/JsonLd";
 import { formatPrice, modaCategories } from "@/data/catalog";
 import { getCatalog } from "@/db/queries";
-import { site } from "@/lib/site";
+import { openGraphBase, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Ropa y Moda urbana",
   description: "Hoodies, camisetas, joggers y gorras con estilo urbano. Nueva colección TecniFlow Wear.",
   alternates: { canonical: "/moda" },
-  openGraph: { title: "TecniFlow Wear — Ropa y Moda", url: "/moda" },
+  openGraph: { ...openGraphBase, title: "TecniFlow Wear — Ropa y Moda", url: "/moda" },
 };
 
 const slotLabel = "font-mono text-xs text-muted-foreground";
 
 const benefits = [
   { icon: Truck, title: "Envíos", text: `A ${site.city} y alrededores.` },
-  { icon: RefreshCw, title: "Cambios fáciles", text: `Hasta ${site.exchangeDays} si la talla no te queda.` },
   { icon: Ruler, title: "Guía de tallas", text: "Te ayudamos a elegir por WhatsApp." },
 ];
 

@@ -11,9 +11,6 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
   );
 }
 
-/** Datos pendientes (entre corchetes) no se publican para no confundir a Google. */
-const known = (v: string) => (v.startsWith("[") ? undefined : v);
-
 export function LocalBusinessJsonLd() {
   return (
     <JsonLd
@@ -24,9 +21,15 @@ export function LocalBusinessJsonLd() {
         description: site.description,
         url: site.url,
         image: `${site.url}/brand/logo-fondo-blanco.jpg`,
-        telephone: known(site.phone),
-        address: known(site.address),
-        openingHours: known(site.hours),
+        telephone: `+${site.countryCode} ${site.phone}`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: site.address,
+          addressLocality: "Neiva",
+          addressRegion: "Huila",
+          addressCountry: "CO",
+        },
+        sameAs: site.social.map((s) => s.url),
       }}
     />
   );

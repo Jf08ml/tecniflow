@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { Wordmark } from "@/components/brand/Logo";
+import { SocialLinks } from "@/components/site/SocialLinks";
 import { Year } from "@/components/site/Year";
 import { whatsappLink } from "@/lib/site";
 
@@ -17,6 +18,7 @@ export function TechFooter() {
           <Link href="/moda" className="text-muted-foreground hover:text-foreground">Ropa y Moda</Link>
           <Link href="/tecnologia#contacto" className="text-muted-foreground hover:text-foreground">Contacto</Link>
         </nav>
+        <SocialLinks className="text-muted-foreground" />
         <span className="text-[#8FA6D3]">© <Year /> TecniFlow</span>
       </div>
     </footer>

@@ -8,14 +8,14 @@ import { RepairTracker } from "@/components/tech/RepairTracker";
 import { ProcessSteps, ServiceCard } from "@/components/tech/ServiceCard";
 import { TechStorePreview } from "@/components/tech/TechStorePreview";
 import { getCatalog, getServices } from "@/db/queries";
-import { site, whatsappLink } from "@/lib/site";
+import { openGraphBase, phoneHref, site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Servicio técnico y tecnología",
   description:
     "Reparación y mantenimiento de portátiles, PC y consolas. Accesorios y repuestos con diagnóstico claro antes de reparar.",
   alternates: { canonical: "/tecnologia" },
-  openGraph: { title: "TecniFlow Tech — Servicio técnico y tecnología", url: "/tecnologia" },
+  openGraph: { ...openGraphBase, title: "TecniFlow Tech — Servicio técnico y tecnología", url: "/tecnologia" },
 };
 
 const eyebrow = "font-mono text-[13px] text-accent";
@@ -179,9 +179,11 @@ export default async function TecnologiaPage() {
               Escribir por WhatsApp
             </a>
             <address className="flex flex-col gap-3.5 pt-2 text-[15px] text-soft not-italic">
-              <span>{site.address}</span>
+              <span>{site.address}, {site.city}</span>
               <span>{site.hours}</span>
-              <span>{site.phone}</span>
+              <a href={phoneHref} className="self-start hover:text-foreground">
+                {site.phone}
+              </a>
             </address>
           </div>
           <RepairForm className="min-w-0 flex-[1_1_440px]" />

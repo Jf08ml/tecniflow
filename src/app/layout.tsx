@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Sora } from "next/font/google";
-import { site } from "@/lib/site";
+import { openGraphBase, site } from "@/lib/site";
 import "./globals.css";
 
 const sora = Sora({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-sora" });
@@ -14,11 +14,8 @@ export const metadata: Metadata = {
     template: "%s | TecniFlow",
   },
   description: site.description,
-  openGraph: {
-    siteName: "TecniFlow",
-    locale: "es_CO",
-    type: "website",
-  },
+  openGraph: openGraphBase,
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
