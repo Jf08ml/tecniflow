@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, desc, inArray } from "drizzle-orm";
+import { asc, desc, eq, inArray } from "drizzle-orm";
 import { db, schema } from "@/db";
 import type { Store } from "@/db/schema";
 
@@ -30,6 +30,12 @@ export async function getCategories(stores: Store[]) {
 }
 
 export type CategoryRow = Awaited<ReturnType<typeof getCategories>>[number];
+
+/** Ajustes tal como están guardados (vacíos si nunca se guardaron). */
+export async function getAdminSettings() {
+  const row = await db.query.storeSettings.findFirst({ where: eq(schema.storeSettings.id, "main") });
+  return { hours: row?.hours ?? "", season: row?.season ?? "", dropName: row?.dropName ?? "" };
+}
 
 export async function getAdminServices() {
   return db.select().from(schema.services).orderBy(asc(schema.services.sortOrder), asc(schema.services.createdAt));

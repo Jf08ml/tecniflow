@@ -213,6 +213,20 @@ export const subscribers = table("subscribers", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/* ───────────── Ajustes de la tienda ───────────── */
+
+/** Una sola fila (id "main") con los textos de la web que se editan desde el panel. */
+export const storeSettings = table("store_settings", {
+  id: text("id").primaryKey().default("main"),
+  /** Horario de atención, p. ej. "Lunes a sábado, 8:00 a. m. a 7:00 p. m.". Vacío: se usa el de site.ts. */
+  hours: text("hours").notNull().default(""),
+  /** Temporada de Moda ("NUEVA COLECCIÓN · …"). Vacío: no se muestra. */
+  season: text("season").notNull().default(""),
+  /** Nombre del drop de Moda. Vacío: la tarjeta dice "Lo nuevo". */
+  dropName: text("drop_name").notNull().default(""),
+  ...timestamps,
+});
+
 /* ───────────── Relaciones (para db.query … with) ───────────── */
 
 export const categoriesRelations = relations(categories, ({ many }) => ({ products: many(products) }));

@@ -5,7 +5,7 @@ import { CatalogFilter } from "@/components/moda/CatalogFilter";
 import { NewsletterForm } from "@/components/moda/NewsletterForm";
 import { ItemListJsonLd } from "@/components/seo/JsonLd";
 import { formatPrice, modaCategories } from "@/data/catalog";
-import { getCatalog } from "@/db/queries";
+import { getCatalog, getStoreSettings } from "@/db/queries";
 import { openGraphBase, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ const benefits = [
 ];
 
 export default async function ModaPage() {
-  const modaProducts = await getCatalog("moda");
+  const [modaProducts, { season, dropName }] = await Promise.all([getCatalog("moda"), getStoreSettings()]);
   const featured = modaProducts[0];
   return (
     <main>
@@ -35,7 +35,7 @@ export default async function ModaPage() {
         className="mx-auto flex max-w-[1280px] scroll-mt-4 flex-wrap items-stretch gap-10 px-5 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-[88px]"
       >
         <div className="flex min-w-0 flex-[1_1_440px] flex-col justify-between gap-8 sm:py-6">
-          <span className="font-mono text-[13px] tracking-[1px] text-link">NUEVA COLECCIÓN · {site.season}</span>
+          <span className="font-mono text-[13px] tracking-[1px] text-link">NUEVA COLECCIÓN{season && ` · ${season.toUpperCase()}`}</span>
           <h1 className="font-display text-[clamp(52px,7.4vw,112px)] leading-[0.92] font-extrabold tracking-[-3px] uppercase">
             Viste
             <br />
@@ -71,11 +71,11 @@ export default async function ModaPage() {
           </div>
           <div className="col-span-2 flex flex-col justify-end rounded-[28px] bg-sky p-[22px] text-[#04122E]">
             <span className="font-display text-[22px] leading-[1.05] font-extrabold sm:text-[28px]">
-              Drop
+              {dropName ? "Drop" : "Lo"}
               <br />
-              {site.dropName}
+              {dropName || "nuevo"}
             </span>
-            <span className="mt-1.5 text-sm">Unidades limitadas</span>
+            <span className="mt-1.5 text-sm">{dropName ? "Unidades limitadas" : "Recién llegado a la tienda"}</span>
           </div>
           <div className="photo-slot col-span-2 grid place-items-center rounded-[28px]">
             <span className={slotLabel}>Foto: detalle prenda</span>

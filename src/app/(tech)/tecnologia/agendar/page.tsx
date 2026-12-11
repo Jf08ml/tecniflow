@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
 import { RepairForm } from "@/components/tech/RepairForm";
 import { ProcessSteps } from "@/components/tech/ServiceCard";
+import { getStoreSettings } from "@/db/queries";
 import { phoneHref, site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tecnologia/agendar" },
 };
 
-export default function AgendarPage() {
+export default async function AgendarPage() {
+  const { hours } = await getStoreSettings();
   return (
     <main className="mx-auto flex max-w-[1240px] flex-col gap-16 px-5 py-12 sm:px-6 sm:py-20">
       <div className="flex flex-wrap gap-12">
@@ -31,7 +33,7 @@ export default function AgendarPage() {
           </a>
           <address className="flex flex-col gap-3.5 pt-2 text-[15px] text-soft not-italic">
             <span>{site.address}, {site.city}</span>
-            <span>{site.hours}</span>
+            <span>{hours}</span>
             <a href={phoneHref} className="self-start hover:text-foreground">
               {site.phone}
             </a>

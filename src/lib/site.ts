@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 /**
  * Datos del negocio. Deben coincidir con el perfil de Google Business
- * para el SEO local. Los valores entre corchetes están pendientes.
+ * para el SEO local.
  */
 export const site = {
   name: "TecniFlow",
@@ -19,6 +19,7 @@ export const site = {
     "Servicio técnico de computadores y consolas, accesorios, repuestos y ropa urbana.",
   city: "Neiva, Huila",
   address: "Calle 35 Bis 4 Sur #27-37",
+  /** Horario por defecto; se cambia desde el panel (Ajustes). */
   hours: "De 8:00 a. m. a 7:00 p. m.",
   phone: "324 534 9150",
   /** Número de WhatsApp en formato internacional sin "+" ni espacios, p. ej. 573001234567 */
@@ -33,8 +34,6 @@ export const site = {
     { name: "Instagram", url: "https://www.instagram.com/tecni_flow_" },
     { name: "Facebook", url: "https://www.facebook.com/share/19qBN3qim4/" },
   ],
-  season: "[TEMPORADA]",
-  dropName: "[NOMBRE]",
 } as const;
 
 /**

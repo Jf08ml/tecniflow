@@ -36,6 +36,7 @@ export async function AdminSidebar() {
     });
     items.push({ href: "/admin/servicios", label: "Servicios", icon: "wrench" });
   }
+  if (canManage(admin, "moda")) items.push({ href: "/admin/ajustes", label: "Ajustes", icon: "settings" });
   if (isSuperadmin(admin)) items.push({ href: "/admin/usuarios", label: "Usuarios y roles", icon: "users", badge: "SUPER" });
 
   return (

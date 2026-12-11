@@ -7,7 +7,7 @@ import { RepairForm } from "@/components/tech/RepairForm";
 import { RepairTracker } from "@/components/tech/RepairTracker";
 import { ProcessSteps, ServiceCard } from "@/components/tech/ServiceCard";
 import { TechStorePreview } from "@/components/tech/TechStorePreview";
-import { getCatalog, getServices } from "@/db/queries";
+import { getCatalog, getServices, getStoreSettings } from "@/db/queries";
 import { openGraphBase, phoneHref, site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ const eyebrow = "font-mono text-[13px] text-accent";
 const h2 = "font-display text-[32px] font-bold tracking-[-1px] sm:text-[42px]";
 
 export default async function TecnologiaPage() {
-  const [services, techProducts] = await Promise.all([getServices(), getCatalog("tech")]);
+  const [services, techProducts, settings] = await Promise.all([getServices(), getCatalog("tech"), getStoreSettings()]);
   return (
     <main>
       <LocalBusinessJsonLd />
@@ -180,7 +180,7 @@ export default async function TecnologiaPage() {
             </a>
             <address className="flex flex-col gap-3.5 pt-2 text-[15px] text-soft not-italic">
               <span>{site.address}, {site.city}</span>
-              <span>{site.hours}</span>
+              <span>{settings.hours}</span>
               <a href={phoneHref} className="self-start hover:text-foreground">
                 {site.phone}
               </a>

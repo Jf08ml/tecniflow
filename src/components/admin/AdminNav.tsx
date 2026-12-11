@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, Package, Users, Wrench } from "lucide-react";
+import { ClipboardList, Package, Settings, Users, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type NavItem = {
   href: string;
   label: string;
-  icon: "box" | "wrench" | "users" | "clipboard";
+  icon: "box" | "wrench" | "users" | "clipboard" | "settings";
   badge?: string;
   /** Texto para lectores de pantalla cuando el badge es solo un número. */
   badgeLabel?: string;
 };
 
-const icons = { box: Package, wrench: Wrench, users: Users, clipboard: ClipboardList };
+const icons = { box: Package, wrench: Wrench, users: Users, clipboard: ClipboardList, settings: Settings };
 
 export function AdminNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();

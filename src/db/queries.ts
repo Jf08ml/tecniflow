@@ -4,9 +4,26 @@ import { and, asc, eq } from "drizzle-orm";
 import { isServiceIcon, type Product, type Service } from "@/data/catalog";
 import { db, schema } from "@/db";
 import type { Store } from "@/db/schema";
+import { site } from "@/lib/site";
 
 /** Etiquetas de caché: el admin las invalida al guardar (updateTag). */
-export const TAGS = { products: "productos", services: "servicios" } as const;
+export const TAGS = { products: "productos", services: "servicios", settings: "ajustes" } as const;
+
+export type StoreSettings = { hours: string; season: string; dropName: string };
+
+/** Ajustes editables desde el panel. Sin fila guardada, el horario sale de site.ts. */
+export async function getStoreSettings(): Promise<StoreSettings> {
+  "use cache";
+  cacheTag(TAGS.settings);
+  cacheLife("days");
+
+  const row = await db.query.storeSettings.findFirst({ where: eq(schema.storeSettings.id, "main") });
+  return {
+    hours: row?.hours || site.hours,
+    season: row?.season ?? "",
+    dropName: row?.dropName ?? "",
+  };
+}
 
 /**
  * Productos visibles de una tienda, para las páginas públicas. Se prerenderizan
